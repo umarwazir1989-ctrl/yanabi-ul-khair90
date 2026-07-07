@@ -5,6 +5,7 @@ type CourseCardProps = {
   icon: string;
   title: string;
   description: string;
+  image: string; // یہاں امیج کی ٹائپ شامل کر دی گئی ہے
 };
 
 export default function CourseCard({
@@ -12,6 +13,7 @@ export default function CourseCard({
   icon,
   title,
   description,
+  image, // یہاں پروپس کے اندر امیج کو وصول کر لیا گیا ہے
 }: CourseCardProps) {
   return (
     <Link href={`/courses/${slug}`}>
