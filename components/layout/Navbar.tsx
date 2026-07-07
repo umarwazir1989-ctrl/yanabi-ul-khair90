@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { navigation } from "@/data/navigation";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [active, setActive] = useState("#home");
+  const [active, setActive] = useState("/");
 
   return (
     <nav className="bg-green-800 text-white shadow-lg">
@@ -26,7 +27,7 @@ export default function Navbar() {
 
               {navigation.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
                     onClick={() => setActive(item.href)}
                     className={`transition hover:text-yellow-300 ${
@@ -36,7 +37,7 @@ export default function Navbar() {
                     }`}
                   >
                     {item.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
 
@@ -65,7 +66,7 @@ export default function Navbar() {
 
             {navigation.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   onClick={() => {
                     setActive(item.href);
@@ -78,7 +79,7 @@ export default function Navbar() {
                   }
                 >
                   {item.title}
-                </a>
+                </Link>
               </li>
             ))}
 

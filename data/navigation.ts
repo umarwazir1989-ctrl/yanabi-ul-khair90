@@ -1,30 +1,22 @@
 export const navigation = [
   {
     title: "صفحہ اول",
-    href: "#hero",
+    href: "/",
   },
   {
     title: "تعارف",
-    href: "#about",
+    href: "/about",
   },
   {
     title: "کورسز",
-    href: "#courses",
+    href: "/courses",
   },
   {
     title: "اساتذہ",
-    href: "#teachers",
-  },
-  {
-    title: "اعداد و شمار",
-    href: "#stats",
-  },
-  {
-    title: "طلبہ کے تاثرات",
-    href: "#testimonials",
+    href: "/teachers",
   },
   {
     title: "رابطہ",
-    href: "#contact",
+    href: "/contact",
   },
 ];

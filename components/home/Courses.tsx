@@ -5,7 +5,7 @@ import { courses } from "@/data/courses";
 
 export default function Courses() {
   return (
-    <section id="courses" className="py-24">
+    <section id="courses" className="py-24 bg-gray-50">
       <Container>
 
         <SectionTitle
@@ -13,13 +13,17 @@ export default function Courses() {
           subtitle="ہمارے چند اہم آن لائن کورسز"
         />
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {courses.map((course, index) => (
+        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {courses.map((course) => (
             <CourseCard
-              key={index}
+              key={course.slug}
+              slug={course.slug}
+              image={course.image}
               icon={course.icon}
               title={course.title}
-              description={course.description}
+              shortDescription={course.shortDescription}
+              level={course.level}
+              duration={course.duration}
             />
           ))}
         </div>

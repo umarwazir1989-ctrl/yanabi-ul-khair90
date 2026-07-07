@@ -1,43 +1,27 @@
 import TeacherCard from "../ui/TeacherCard";
 import Container from "../ui/Container";
-
-const teachers = [
-  {
-    image: "/teachers/teacher1.jpg",
-    name: "حافظ عبد اللہ فاروقی",
-    subject: "شیخ الحدیث",
-  },
-  {
-    image: "/teachers/teacher2.jpg",
-    name: "حافظ ثناء اللہ فاروقی",
-    subject: "استاد",
-  },
-  {
-    image: "/teachers/teacher3.jpg",
-    name: "  عثمان وزیر",
-    subject: "استاد",
-  },
-];
+import { teachers } from "@/data/teachers";
 
 export default function Teachers() {
   return (
-    <section className="py-24 bg-gray-50">
+    <section className="bg-gray-50 py-24">
       <Container>
-        <h2 className="text-4xl font-bold text-center text-green-800">
+        <h2 className="text-center text-4xl font-bold text-green-800">
           ہمارے اساتذہ کرام
         </h2>
 
-        <p className="text-center text-gray-600 mt-4">
-          تجربہ کار اور مستند اساتذہ کی نگرانی میں تعلیم حاصل کریں۔
+        <p className="mt-4 text-center text-gray-600">
+          تجربہ کار اور مستند اساتذہ و استاذات کی نگرانی میں تعلیم حاصل کریں۔
         </p>
 
-        <div className="grid md:grid-cols-3 gap-8 mt-16">
-          {teachers.map((teacher, index) => (
+        <div className="mt-16 grid gap-8 md:grid-cols-3">
+          {teachers.map((teacher) => (
             <TeacherCard
-              key={index}
+              key={teacher.id}
+              id={teacher.id}
               image={teacher.image}
               name={teacher.name}
-              subject={teacher.subject}
+              subject={teacher.specialization}
             />
           ))}
         </div>
