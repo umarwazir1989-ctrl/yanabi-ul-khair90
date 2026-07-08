@@ -4,7 +4,10 @@ import { teachers } from "@/data/teachers";
 
 export default function Teachers() {
   return (
-    <section className="bg-gray-50 py-24">
+    <section
+  data-aos="fade-up"
+  className="bg-white py-24"
+>
       <Container>
         <h2 className="text-center text-4xl font-bold text-green-800">
           ہمارے اساتذہ کرام

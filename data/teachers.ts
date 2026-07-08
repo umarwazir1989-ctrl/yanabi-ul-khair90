@@ -1,8 +1,50 @@
-export const teachers = [
+export type Teacher = {
+  id: string;
+
+  name: string;
+
+  gender: "male" | "female";
+
+  image: string;
+
+  designation: string;
+
+  department: string;
+
+  specialization: string;
+
+  qualification: string;
+
+  experience: string;
+
+  languages: string[];
+
+  city: string;
+
+  country: string;
+
+  email: string;
+
+  whatsapp: string;
+
+  bio: string;
+
+  books: string[];
+
+  achievements: string[];
+
+  social: {
+    facebook: string;
+    youtube: string;
+    website: string;
+  };
+};
+
+export const teachers: Teacher[] = [
   {
     id: "abdullah",
 
-    name: "قاری عبد اللہ",
+    name: "حافظ عبد اللہ فاروقی",
 
     gender: "male",
 
@@ -10,7 +52,7 @@ export const teachers = [
 
     designation: "استاد",
 
-    department: "شعبہ تجوید و عربی",
+    department: "شعبہ تجوید و حدیث وعربی",
 
     specialization: "تجوید القرآن، عربی زبان",
 
@@ -62,7 +104,7 @@ export const teachers = [
 
     department: "شعبہ خواتین",
 
-    specialization: "ناظرہ قرآن اور حفظ قرآن",
+    specialization: "ناظرہ قرآن اور حفظ القرآن",
 
     qualification: "حفظ القرآن اور شارٹ کورس",
 

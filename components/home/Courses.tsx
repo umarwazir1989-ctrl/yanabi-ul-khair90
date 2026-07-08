@@ -1,49 +1,112 @@
-import Link from "next/link";
+"use client";
 
-type CourseCardProps = {
-  slug: string;
-  icon: string;
-  title: string;
-  shortDescription: string;
-  image: string;
-  level: string;     // یہ بھی شامل کر دیا
-  duration: string;  // یہ بھی شامل کر دیا
-};
+import { useMemo, useState } from "react";
 
-export default function CourseCard({
-  slug,
-  icon,
-  title,
-  shortDescription,
-  image,
-  level,
-  duration,
-}: CourseCardProps) {
+import { courses } from "@/data/courses";
+
+import Container from "../ui/Container";
+import CourseCard from "../ui/CourseCard";
+import CourseSearch from "./CourseSearch";
+import CourseCategoryFilter from "./CourseCategoryFilter";
+import CourseSort from "./CourseSort";
+
+export default function Courses() {
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("سب");
+  const [sortBy, setSortBy] = useState("default");
+
+  const categories = [...new Set(courses.map((course) => course.category))];
+
+  const filteredCourses = useMemo(() => {
+    let filtered = courses.filter((course) => {
+      const keyword = search.toLowerCase();
+
+      const matchesSearch =
+        course.title.toLowerCase().includes(keyword) ||
+        course.shortDescription.toLowerCase().includes(keyword) ||
+        course.category.toLowerCase().includes(keyword);
+
+      const matchesCategory =
+        selectedCategory === "سب" ||
+        course.category === selectedCategory;
+
+      return matchesSearch && matchesCategory;
+    });
+
+    if (sortBy === "title") {
+      filtered.sort((a, b) => a.title.localeCompare(b.title));
+    }
+
+    if (sortBy === "duration") {
+      filtered.sort((a, b) =>
+        a.duration.localeCompare(b.duration)
+      );
+    }
+
+    if (sortBy === "level") {
+      const order = {
+        "ابتدائی": 1,
+        "متوسط": 2,
+        "اعلیٰ": 3,
+      };
+
+      filtered.sort(
+        (a, b) => order[a.level] - order[b.level]
+      );
+    }
+
+    return filtered;
+  }, [search, selectedCategory, sortBy]);
+
   return (
-    <Link href={`/courses/${slug}`}>
-      <div className="bg-white rounded-2xl shadow-md p-8 text-center hover:shadow-xl hover:-translate-y-2 transition duration-300 cursor-pointer flex flex-col justify-between h-full">
+    <section
+  data-aos="fade-up"
+  className="bg-gray-50 py-24"
+>
+      <Container>
 
-        <div>
-          <div className="text-5xl mb-4">
-            {icon}
-          </div>
+        <div className="mb-12 text-center">
+          <h2 className="text-4xl font-bold text-green-700">
+            ہمارے کورسز
+          </h2>
 
-          <h3 className="text-2xl font-bold text-green-700 mb-3">
-            {title}
-          </h3>
-
-          <p className="text-gray-600 mb-6">
-            {shortDescription}
+          <p className="mt-4 text-gray-600">
+            قرآن، حدیث، فقہ، عربی اور دیگر اسلامی علوم کے آن لائن کورسز
           </p>
         </div>
 
-        {/* لیول اور ڈیوریشن (دورانیہ) کو خوبصورتی سے کارڈ کے نیچے دکھانے کے لیے */}
-        <div className="flex justify-between items-center text-sm font-medium text-gray-500 border-t pt-4 mt-auto">
-          <span className="bg-green-50 text-green-700 px-3 py-1 rounded-full">{level}</span>
-          <span>⏱️ {duration}</span>
+        <CourseSearch
+          value={search}
+          onChange={setSearch}
+        />
+
+        <CourseCategoryFilter
+          categories={categories}
+          selected={selectedCategory}
+          onSelect={setSelectedCategory}
+        />
+
+        <CourseSort
+          value={sortBy}
+          onChange={setSortBy}
+        />
+
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {filteredCourses.map((course) => (
+            <CourseCard
+              key={course.slug}
+              slug={course.slug}
+              icon={course.icon}
+              image={course.image}
+              title={course.title}
+              shortDescription={course.shortDescription}
+              level={course.level}
+              duration={course.duration}
+            />
+          ))}
         </div>
 
-      </div>
-    </Link>
+      </Container>
+    </section>
   );
 }

@@ -111,7 +111,55 @@ export default async function CoursePage({
                 title="بیچ"
                 value={course.batch}
               />
+	<InfoCard
+  title="فیس کی قسم"
+  value={course.feeType}
+/>
 
+<InfoCard
+  title="کورس کیٹیگری"
+  value={course.category}
+/>
+
+<InfoCard
+  title="زیادہ سے زیادہ طلبہ"
+  value={course.maxStudents.toString()}
+/>
+
+<InfoCard
+  title="داخلہ"
+  value={
+    course.admissionOpen
+      ? "داخلہ جاری ہے"
+      : "داخلہ بند ہے"
+  }
+/>
+<div className="mt-12">
+
+  <h2 className="text-2xl font-bold text-green-700">
+    کورس کی سہولیات
+  </h2>
+
+  <div className="mt-6 grid gap-5 md:grid-cols-3">
+
+    <InfoCard
+      title="سرٹیفکیٹ"
+      value={course.certificate ? "✅ موجود" : "❌ نہیں"}
+    />
+
+    <InfoCard
+      title="Live Classes"
+      value={course.liveClasses ? "✅ موجود" : "❌ نہیں"}
+    />
+
+    <InfoCard
+      title="Recordings"
+      value={course.recordings ? "✅ دستیاب" : "❌ دستیاب نہیں"}
+    />
+
+  </div>
+
+</div>
             </div>
 
             {teacher && (
@@ -219,3 +267,25 @@ export default async function CoursePage({
     </section>
   );
 }
+<div className="mt-14 flex flex-col gap-5 md:flex-row">
+
+  <Link
+    href="/admission"
+    className="rounded-xl bg-green-700 px-8 py-4 text-center text-white transition hover:bg-green-800"
+  >
+    ابھی داخلہ لیں
+  </Link>
+
+  {teacher && (
+
+    <a
+      href={`https://wa.me/${teacher.whatsapp}`}
+      target="_blank"
+      className="rounded-xl border border-green-700 px-8 py-4 text-center text-green-700 transition hover:bg-green-700 hover:text-white"
+    >
+      واٹس ایپ پر رابطہ کریں
+    </a>
+
+  )}
+
+</div>

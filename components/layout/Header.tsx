@@ -1,3 +1,6 @@
+import Image from "next/image";
+import Link from "next/link";
+
 import TopBar from "./TopBar";
 import Navbar from "./Navbar";
 
@@ -6,42 +9,51 @@ export default function Header() {
     <>
       <TopBar />
 
-      <header className="bg-white shadow-md">
+      <header className="sticky top-0 z-50 border-b border-emerald-100 bg-white/95 backdrop-blur-md shadow-lg">
 
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
-          <div className="flex items-center gap-5">
+          <Link
+            href="/"
+            className="flex items-center gap-5 group"
+          >
 
-            <img
-              src="/logo/logo.png"
-              alt="Yanabi-ul-Khair"
-              className="w-20 h-20 object-contain"
-            />
+            <div className="overflow-hidden rounded-full border-4 border-amber-400 bg-white p-1 shadow-lg transition duration-300 group-hover:scale-105">
+
+              <Image
+                src="/logo/logo.png"
+                alt="ینابیع الخیر"
+                width={72}
+                height={72}
+                className="rounded-full object-cover"
+                priority
+              />
+
+            </div>
 
             <div>
 
-              <h1 className="text-4xl font-bold text-green-800">
+              <h1 className="text-4xl font-extrabold tracking-wide text-emerald-800 transition duration-300 group-hover:text-amber-600">
 
                 ینابیع الخیر
 
               </h1>
 
-              <p className="text-gray-500">
+              <p className="mt-1 text-sm text-gray-500">
 
-                Online Educational System
+                Online Islamic Educational System
 
               </p>
 
             </div>
 
-          </div>
+          </Link>
 
         </div>
 
       </header>
 
       <Navbar />
-
     </>
   );
 }

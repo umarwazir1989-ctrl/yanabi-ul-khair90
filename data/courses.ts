@@ -1,4 +1,53 @@
-export const courses = [
+export type Course = {
+  slug: string;
+  icon: string;
+  image: string;
+
+  title: string;
+  category: string;
+
+  shortDescription: string;
+  description: string;
+
+  teacherId: string;
+
+  duration: string;
+
+  fee: string;
+  feeType: "ماہانہ" | "ایک مرتبہ";
+
+  classesPerWeek: string;
+
+  level: "ابتدائی" | "متوسط" | "اعلیٰ";
+
+  language: string;
+
+  classType: "فکس" | "لچکدار";
+
+  classSchedule: string;
+
+  batch: string;
+
+  maxStudents: number;
+
+  admissionOpen: boolean;
+
+  certificate: boolean;
+
+  liveClasses: boolean;
+
+  recordings: boolean;
+
+  objectives: string[];
+
+  curriculum: string[];
+
+  requirements: string[];
+
+  outcomes: string[];
+};
+
+export const courses: Course[] = [
   {
     slug: "tajweed",
 
@@ -72,7 +121,6 @@ export const courses = [
       "اعتماد کے ساتھ قرآن پڑھنے کی صلاحیت",
     ],
   },
-
   {
     slug: "nazra",
 
@@ -89,7 +137,7 @@ export const courses = [
     description:
       "یہ کورس ابتدائی طلبہ کے لیے تیار کیا گیا ہے جس میں قاعدہ، درست تلفظ اور روانی پر خصوصی توجہ دی جاتی ہے۔",
 
-    teacherId: "abdullah",
+    teacherId: "hussain",
 
     duration: "طالب علم کی رفتار کے مطابق",
 
@@ -135,15 +183,15 @@ export const courses = [
 
     requirements: [
       "نورانی قاعدہ",
-      "انٹرنیٹ",
+      "انٹرنیٹ کنکشن",
     ],
 
     outcomes: [
       "روانی سے ناظرہ",
       "صحیح تلفظ",
+      "اعتماد کے ساتھ قرآن کریم پڑھنے کی صلاحیت",
     ],
   },
-
   {
     slug: "hifz",
 
@@ -158,9 +206,9 @@ export const courses = [
     shortDescription: "مکمل حفظ قرآن کا آن لائن پروگرام۔",
 
     description:
-      "یہ کورس طلبہ کو منظم انداز میں حفظ قرآن کروانے کے لیے ترتیب دیا گیا ہے۔",
+      "یہ کورس طلبہ کو منظم انداز میں حفظ قرآن کروانے کے لیے ترتیب دیا گیا ہے، جس میں سبق، سبق سنانا، منزل اور دور کا باقاعدہ نظام شامل ہے۔",
 
-    teacherId: "abdullah",
+    teacherId: "hussain",
 
     duration: "طالب علم کی رفتار کے مطابق",
 
@@ -192,12 +240,12 @@ export const courses = [
 
     objectives: [
       "مکمل حفظ قرآن",
-      "روزانہ سبق",
+      "روزانہ سبق یاد کرنا",
       "منزل مضبوط کرنا",
     ],
 
     curriculum: [
-      "سبق",
+      "روزانہ سبق",
       "سبق سنانا",
       "منزل",
       "دور",
@@ -205,15 +253,17 @@ export const courses = [
     ],
 
     requirements: [
-      "روزانہ وقت",
+      "روزانہ کم از کم 2 گھنٹے",
+      "انٹرنیٹ کنکشن",
       "والدین کا تعاون",
     ],
 
     outcomes: [
       "حافظ قرآن بننا",
+      "قرآن کریم مضبوطی سے یاد ہونا",
+      "تجوید کے ساتھ حفظ مکمل کرنا",
     ],
   },
-
   {
     slug: "hadith",
 
@@ -228,7 +278,7 @@ export const courses = [
     shortDescription: "حدیث نبوی ﷺ اور علوم حدیث کی تعلیم۔",
 
     description:
-      "اصول حدیث، راویوں کے حالات اور منتخب احادیث کا تفصیلی مطالعہ۔",
+      "اس کورس میں اصولِ حدیث، صحاح ستہ، راویوں کا تعارف، جرح و تعدیل اور منتخب احادیث کا تفصیلی مطالعہ کرایا جاتا ہے۔",
 
     teacherId: "abdullah",
 
@@ -263,24 +313,28 @@ export const courses = [
     objectives: [
       "اصول حدیث سیکھنا",
       "صحاح ستہ کا تعارف",
+      "احادیث کو صحیح انداز میں سمجھنا",
     ],
 
     curriculum: [
       "اصول حدیث",
       "صحاح ستہ",
-      "جرح و تعدیل",
       "راوی",
+      "جرح و تعدیل",
     ],
 
     requirements: [
-      "عربی کی بنیادی سمجھ",
+      "عربی زبان کی بنیادی سمجھ",
+      "اسلامیات کا بنیادی علم",
+      "انٹرنیٹ کنکشن",
     ],
 
     outcomes: [
       "علوم حدیث کی بنیادی مہارت",
+      "احادیث کا فہم",
+      "اصول حدیث سے واقفیت",
     ],
   },
-
   {
     slug: "arabic",
 
@@ -295,7 +349,7 @@ export const courses = [
     shortDescription: "عربی بولنا، لکھنا اور سمجھنا سیکھیں۔",
 
     description:
-      "روزمرہ گفتگو، گرامر اور فہمِ قرآن کے لیے عربی زبان کا جامع کورس۔",
+      "روزمرہ گفتگو، گرامر، مطالعہ اور فہمِ قرآن کے لیے عربی زبان کا جامع آن لائن کورس۔",
 
     teacherId: "maryam",
 
@@ -343,13 +397,15 @@ export const courses = [
 
     requirements: [
       "ابتدائی تعلیم",
+      "انٹرنیٹ کنکشن",
     ],
 
     outcomes: [
       "بنیادی عربی بولنے کی صلاحیت",
+      "سادہ عربی عبارت سمجھنے کی صلاحیت",
+      "قرآن فہمی میں بہتری",
     ],
   },
-
   {
     slug: "fiqh",
 
@@ -364,9 +420,9 @@ export const courses = [
     shortDescription: "روزمرہ مسائل اور اسلامی احکام۔",
 
     description:
-      "عبادات اور روزمرہ زندگی کے فقہی مسائل قرآن و سنت کی روشنی میں۔",
+      "اس کورس میں نماز، روزہ، زکوٰۃ، حج، طہارت، معاملات اور روزمرہ زندگی کے فقہی مسائل قرآن و سنت کی روشنی میں پڑھائے جاتے ہیں۔",
 
-    teacherId: "abdullah",
+    teacherId: "sanaullah",
 
     duration: "2 ماہ",
 
@@ -398,6 +454,8 @@ export const courses = [
 
     objectives: [
       "عبادات کی درست ادائیگی",
+      "روزمرہ فقہی مسائل کو سمجھنا",
+      "اسلامی احکام پر عمل کرنا",
     ],
 
     curriculum: [
@@ -405,15 +463,21 @@ export const courses = [
       "روزہ",
       "زکوٰۃ",
       "حج",
+      "طہارت",
+      "معاملات",
     ],
 
-    requirements: [],
+    requirements: [
+      "ابتدائی اسلامی معلومات",
+      "انٹرنیٹ کنکشن",
+    ],
 
     outcomes: [
       "روزمرہ فقہی مسائل کی سمجھ",
+      "عبادات صحیح طریقے سے ادا کرنا",
+      "اسلامی احکام پر اعتماد کے ساتھ عمل کرنا",
     ],
   },
-
   {
     slug: "aqeedah",
 
@@ -428,9 +492,9 @@ export const courses = [
     shortDescription: "اہل السنۃ والجماعۃ کے عقائد کی تعلیم۔",
 
     description:
-      "اسلامی عقائد، توحید اور ایمان کے بنیادی مباحث کا جامع مطالعہ۔",
+      "اس کورس میں توحید، ایمان، اسماء و صفات، ختم نبوت، آخرت اور اہل السنۃ والجماعۃ کے بنیادی عقائد کو قرآن و سنت کی روشنی میں پڑھایا جاتا ہے۔",
 
-    teacherId: "fatima",
+    teacherId: "sanaullah",
 
     duration: "2 ماہ",
 
@@ -448,7 +512,7 @@ export const courses = [
 
     classSchedule: "ہفتہ اور اتوار | شام 5:00 تا 6:30",
 
-    batch: "Ladies Weekend Batch",
+    batch: "Weekend Batch",
 
     maxStudents: 50,
 
@@ -461,20 +525,30 @@ export const courses = [
     recordings: true,
 
     objectives: [
-      "صحیح عقیدہ سیکھنا",
+      "صحیح اسلامی عقیدہ سیکھنا",
+      "توحید اور ایمان کو سمجھنا",
+      "باطل عقائد سے حفاظت",
     ],
 
     curriculum: [
       "توحید",
       "ایمان",
       "اسماء و صفات",
-      "بدعات",
+      "ختم نبوت",
+      "آخرت",
+      "بدعات کا تعارف",
     ],
 
-    requirements: [],
+    requirements: [
+      "ابتدائی اسلامی معلومات",
+      "انٹرنیٹ کنکشن",
+    ],
 
     outcomes: [
       "درست اسلامی عقیدہ",
+      "اہل السنۃ والجماعۃ کے عقائد کی سمجھ",
+      "قرآن و سنت کی روشنی میں عقیدہ مضبوط ہونا",
     ],
   },
+
 ];
