@@ -267,25 +267,3 @@ export default async function CoursePage({
     </section>
   );
 }
-<div className="mt-14 flex flex-col gap-5 md:flex-row">
-
-  <Link
-    href="/admission"
-    className="rounded-xl bg-green-700 px-8 py-4 text-center text-white transition hover:bg-green-800"
-  >
-    ابھی داخلہ لیں
-  </Link>
-
-  {teacher && (
-
-    <a
-      href={`https://wa.me/${teacher.whatsapp}`}
-      target="_blank"
-      className="rounded-xl border border-green-700 px-8 py-4 text-center text-green-700 transition hover:bg-green-700 hover:text-white"
-    >
-      واٹس ایپ پر رابطہ کریں
-    </a>
-
-  )}
-
-</div>

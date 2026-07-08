@@ -268,7 +268,7 @@ export const teachers: Teacher[] = [
 
     email: "hussain@example.com",
 
-    whatsapp: "03001234571",
+    whatsapp: "+923024655072",
 
     bio:
       "حافظ حسین فاروقی ناظرہ اور حفظ القرآن کے شعبہ میں کئی سال سے تدریسی خدمات انجام دے رہے ہیں۔",
